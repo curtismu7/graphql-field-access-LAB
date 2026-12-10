@@ -22,8 +22,9 @@ export function sameOriginWrites(req, res, next) {
       const forwardedProto = String(req.get('x-forwarded-proto') || '').toLowerCase();
       const requestHost = String(req.get('host') || '');
       const namedProxy = new URL(`http://${requestHost}`).hostname.toLowerCase() === PROXY_HOST;
+      const forwarded = forwardedHost || forwardedProto;
       const proxied = namedProxy && forwardedHost && ['http', 'https'].includes(forwardedProto) && origin.toLowerCase() === `${forwardedProto}://${forwardedHost}`;
-      if (!same && !proxied) return res.status(403).json({ error: 'cross_origin', message: 'Writes must be same-origin.' });
+      if (forwarded ? !proxied : !same) return res.status(403).json({ error: 'cross_origin', message: 'Writes must be same-origin.' });
     } catch { return res.status(403).json({ error: 'cross_origin', message: 'Writes must be same-origin.' }); }
   }
   next();

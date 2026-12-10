@@ -29,6 +29,8 @@ test('the fixed shared-proxy Host admits its page API and matching-origin writes
     assert.equal(forged.status, 403);
     const mismatch = await hostRequest(url, 'api/reset', { method: 'POST', headers: { host, origin: 'http://example.invalid', 'x-forwarded-host': 'local.ping-devops.com:8443', 'x-forwarded-proto': 'https' } });
     assert.equal(mismatch.status, 403);
+    const conflicting = await hostRequest(url, 'api/reset', { method: 'POST', headers: { host, origin: `http://${host}`, 'x-forwarded-host': 'local.ping-devops.com:8443', 'x-forwarded-proto': 'https' } });
+    assert.equal(conflicting.status, 403);
   } finally { await new Promise((r) => server.close(r)); }
 });
 test('netguard self test leaves no attempts and blocks an arbitrary external fetch', async () => { const guard = installNetguard(); const self = await netguardSelfTest(); assert.equal(self.ok, true); const count = guard.attempts.length; await assert.rejects(fetch('http://outside.invalid/', { signal: AbortSignal.timeout(1000) }), /network blocked/); assert.ok(guard.attempts.length > count); guard.attempts.length = 0; });
