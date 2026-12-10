@@ -1,0 +1,29 @@
+{
+  "schema": "demo-content-pack/1",
+  "id": "graphql-field-access",
+  "title": "GraphQL field access",
+  "version": "0.1.0",
+  "demo": {
+    "id": "graphql-field-access",
+    "name": "GraphQL field access",
+    "catalog": "P99",
+    "baseUrl": "http://localhost:7853",
+    "doctor": "/api/health",
+    "tags": ["agent", "graphql", "privilege"]
+  },
+  "glossary": [
+    { "id": "application-policy", "term": "Application policy", "definition": "The baseline GraphQL root allow-list, field denies, introspection controls and operation limits." },
+    { "id": "matched-rule", "term": "Matched access-policy rule", "definition": "A second set of GraphQL field lists. In the supplied console measurement, it narrows and cannot widen the application policy." },
+    { "id": "lab-view", "term": "Lab view", "definition": "A local teaching explanation, such as naming the layer that refused a field; it is not an attribution supplied by the gateway." },
+    { "id": "fail-closed", "term": "Fail closed", "definition": "An unknown, malformed, unavailable or timed-out upstream answer produces no permission or invented response data." }
+  ],
+  "sources": [
+    { "id": "measured", "title": "Supplied local console and gateway observations", "url": "http://localhost:7853/docs/talk-track.md", "kind": "local documentation", "use": "Measured wording and explicit limits of the Mock model", "status": "read", "checked": "2026-12-09" }
+  ],
+  "cards": [
+    { "id": "run", "label": "Run the Console", "description": "Choose one of nine fixed PingAir prompts and inspect the same run in shared Agent and Evidence.", "group": "try-it", "action": { "type": "route", "href": "/" }, "terms": ["application-policy", "lab-view"] },
+    { "id": "layers", "label": "Edit three narrowing layers", "description": "Change application, rule and key lists, compare repeated prompts, then Reset to the measured starting lists.", "group": "try-it", "action": { "type": "route", "href": "/" }, "terms": ["application-policy", "matched-rule", "lab-view"] },
+    { "id": "real-limits", "label": "Understand Real evidence", "description": "Real quotes a measured-shaped 422 response and never attributes a field to a layer that the gateway did not name.", "group": "concept", "action": { "type": "route", "href": "/" }, "terms": ["fail-closed", "lab-view"] },
+    { "id": "talk", "label": "Presenter talk track", "description": "A short script, assumptions, unhappy paths and recovery steps.", "group": "reference", "action": { "type": "route", "href": "/docs/talk-track.md" }, "terms": ["lab-view"] }
+  ]
+}

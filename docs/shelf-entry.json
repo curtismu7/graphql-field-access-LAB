@@ -1,0 +1,18 @@
+{
+  "demos": [
+    {
+      "id": "graphql-field-access",
+      "name": "GraphQL field access",
+      "kind": "Demo",
+      "description": "A local PingAir agent and editable three-layer GraphQL field policy. Compare exact refusal wording with explicitly labelled lab-view layer attribution in Console, Agent and Evidence. Real is owner-configured only.",
+      "url": "http://localhost:7853",
+      "healthPath": "/api/health",
+      "composeFile": "graphql-field-access-LAB/docker-compose.yml",
+      "composeOverlays": [],
+      "notes": "Local Tier 1 prototype only; not registered on the shelf. Host: npm ci && npm run dev. Docker: docker compose up --build -d, published on 127.0.0.1:7853 only. Real requires the owner-provided server-side door and bearer settings. No live resources are included.",
+      "where": "local",
+      "mockUrl": "https://graphql-field-access.mock.example",
+      "pingProducts": []
+    }
+  ]
+}

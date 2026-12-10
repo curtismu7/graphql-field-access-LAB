@@ -1,0 +1,29 @@
+{
+  "name": "graphql-field-access-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local prototype: field-level GraphQL access at three narrowing policy layers.",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "npm start -w server",
+    "test": "npm test -w server && npm test -w web && npm run test:vendored-node",
+    "test:vendored-node": "node --test web/src/story/*.test.mjs web/src/hop-detail/*.test.mjs",
+    "dev": "npm start -w server",
+    "build": "npm run build -w web",
+    "doctor": "node scripts/doctor.mjs",
+    "pins": "node scripts/check-shared-pins.mjs && node scripts/run-observability-checkPin.mjs .",
+    "validate:content": "node scripts/validate-content-pack.mjs",
+    "check:forbidden": "node scripts/check-forbidden-strings.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

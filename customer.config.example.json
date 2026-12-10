@@ -1,0 +1,8 @@
+{
+  "cast": {
+    "brand": "PingAir",
+    "agentName": "a passenger-service agent",
+    "scope": "booking:read",
+    "host": "pingair"
+  }
+}

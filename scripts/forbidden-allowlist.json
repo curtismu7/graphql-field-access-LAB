@@ -1,0 +1,7 @@
+{
+  "_comment": "App endpoints use loopback or .example/.invalid. The pinned shared kit documents the family's local lab-proxy URL in a non-executed comment.",
+  "hosts": [
+    { "host": "local.ping-devops.com", "reason": "Non-executed documentation example in byte-pinned web/src/agent-run/EvidenceColumn.jsx:52; this local-only prototype makes no request to it." }
+  ],
+  "uuids": []
+}

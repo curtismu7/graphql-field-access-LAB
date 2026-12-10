@@ -1,0 +1,114 @@
+* { scrollbar-color: var(--border) transparent; }
+body { background: var(--bg); }
+.lab-details { width: min(1900px, calc(100% - 32px)); margin: 0 auto; padding-bottom: 48px; overflow-x: clip; display: block; }
+.lab-intro { padding: 22px 0; }
+.lab-intro h1 { font-size: var(--fs-xl); margin: 6px 0; }
+.lab-intro > p:last-child { color: var(--muted); }
+.lab-details__run { min-width: 0; width: 100%; }
+.lab-details__run > .work { width: 100%; max-width: 100%; }
+.lab-details__run > .work > .evcol { width: 0; max-width: 100%; contain: inline-size; grid-template-columns: minmax(0, 1fr); }
+.lab-details__run .evcol > * { min-width: 0; max-width: 100%; }
+html[style*="--fs: 14px"] .lab-details { overflow-x: hidden; }
+.lab-details__run { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lab-details__run > * { min-width: 0; max-width: 100%; }
+.lab-console-controls { max-width: 1800px; margin: 0 auto; padding: 0 20px 30px; min-width: 0; overflow-x: clip; }
+.lab-console-controls > *, .lab-console-controls details, .lab-console-controls details > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.lab-config { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.lab-config > details > summary { padding: 14px 18px; cursor: pointer; font-weight: 650; }
+.lab-config > details[open] > summary { border-bottom: 1px solid var(--border); }
+.lab-policies, .lab-fields { margin: 20px 0; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.lab-config .lab-policies { border: 0; border-radius: 0; margin: 0; }
+.lab-config .lab-fields { padding-top: 0; border-width: 1px 0 0; border-radius: 0; margin-bottom: 0; }
+.lab-section-title { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.lab-section-title h2, .lab-fields h2 { margin: 4px 0; font-size: var(--fs-lg); }
+.lab-section-title > p { max-width: 680px; color: var(--muted); font-size: var(--fs-sm); }
+.lab-policies__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lab-layer { padding: 14px; min-width: 0; border: 1px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; gap: 12px; }
+.lab-layer legend, .lab-limits legend { font-weight: 650; padding: 0 4px; }
+.lab-layer__note { color: var(--muted); font-size: var(--fs-sm); margin: 0; }
+.lab-layer label:not(.lab-check) { display: grid; gap: 5px; font-size: var(--fs-sm); }
+textarea { resize: vertical; background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: 5px; font: inherit; padding: 8px; min-width: 0; overflow-wrap: anywhere; }
+textarea:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lab-check { display: flex; gap: 8px; font-size: var(--fs-sm); }
+.lab-limits { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.lab-limits legend { width: 100%; }
+.lab-limits label { display: grid; gap: 4px; font-size: var(--fs-sm); }
+.lab-limits input { width: 70px; background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px; }
+.lab-mode-note { margin: 16px 0 0; padding: 14px 18px; border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--surface-raised); }
+.lab-mode-note strong { color: var(--accent); }
+.lab-mode-note p { margin: 6px 0 0; color: var(--muted); }
+.lab-outcome { padding: 6px 10px; font-size: var(--fs-sm); border-radius: 5px; font-weight: 700; white-space: nowrap; }
+.lab-outcome--allowed { color: var(--ok); background: var(--ok-dim); }
+.lab-outcome--blocked { color: var(--danger-text); background: var(--danger-dim); }
+.lab-fields__scroll { overflow-x: auto; margin: 14px 0; }
+.lab-fields table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.lab-fields th, .lab-fields td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.lab-fields thead th { color: var(--muted); white-space: nowrap; }
+.lab-fields code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-fields .ok { color: var(--ok); }
+.lab-fields .bad, .lab-error { color: var(--danger-text); }
+.lab-refusal { padding: 12px; background: var(--danger-dim); border-radius: 6px; margin-bottom: 12px; }
+.lab-refusal--real { outline: 2px solid var(--accent); }
+.lab-refusal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-fragment { color: var(--muted); }
+.lab-flow-explanation { padding: 14px; }
+.lab-flow-explanation details { padding: 12px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.lab-flow-explanation summary { cursor: pointer; }
+.lab-loading { max-width: 700px; margin: 100px auto; padding: 24px; }
+.kicker { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 900px) { .lab-policies__grid { grid-template-columns: 1fr; } .lab-section-title { flex-direction: column; gap: 4px; } .lab-details { width: calc(100% - 16px); } .lab-console-controls { padding: 0 8px 24px; } .lab-fields, .lab-policies { padding: 12px; } .lab-fields th, .lab-fields td { padding: 8px; } }
+
+/* Lab-owned compact defaults: the pinned Console writes its original default
+   inline, so only those untouched defaults are reduced. Visitor-resized heights
+   have a different aria-valuenow and continue to use the inline value. */
+.console-diagram__canvas:has(+ .console-diagram__resize[aria-valuenow="280"]) { height: 240px !important; }
+@media (min-width: 1101px) {
+  .console-intro { grid-template-areas: "intro journey" "summary guide"; grid-template-columns: minmax(230px, .45fr) minmax(0, 1fr); gap: 4px 16px; margin-bottom: 8px; }
+  .console-journey { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
+  .console-journey li { padding-top: 3px; padding-bottom: 3px; }
+  .console-journey li::before { top: 3px; }
+  .console-journey strong { font-size: 12px; }
+  .console-journey span { margin-top: 1px; }
+  .console-summary, .console-api-guide { font-size: 12px; line-height: 1.3; }
+  .console-summary { margin: 0; }
+  .console-diagram { padding: 4px 10px; }
+  .console-diagram__resize { min-height: 16px; margin: 0 -10px -4px; }
+}
+@media (max-width: 1100px) {
+  .console-diagram__canvas:has(+ .console-diagram__resize[aria-valuenow="360"]) { height: 200px !important; }
+  .console-grid > .console-chat { height: 160px; min-height: 160px; flex: none; }
+  .console-grid:not([data-seven-tracks]) > .console-chat { height: 160px; min-height: 160px; }
+  .console-grid:not([data-seven-tracks]) > .console-prompts { order: 2; }
+  .console-grid:not([data-seven-tracks]) > .console-chat { order: 1; }
+  .console-grid:not([data-seven-tracks]) > .console-trace { order: 3; }
+  .console-grid:not([data-seven-tracks]) > .console-tokens { order: 4; }
+  .console-chat__head .console-label { min-height: 26px; padding: 4px 12px; }
+  .console-view .console-chat__hint { display: none; }
+  .console-view [data-flow="console"] .agentcol__head { padding: 4px 12px; }
+  .console-view [data-flow="console"] .agentcol__who { font-size: 11px; }
+  .console-view [data-flow="console"] .agentcol__dock { border-top-width: 0; }
+  .console-view [data-flow="console"] .agentcol__compose { padding: 8px 12px; }
+  .console-view [data-flow="console"] .agentcol__foot { padding: 8px 12px; }
+}
+@media (max-width: 600px) {
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) { min-height: 36px; border-bottom: 1px solid var(--border); }
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) .shell-brand,
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) .shell-bar__nav { display: none; }
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) .shell-bar__in { min-height: 36px; justify-content: flex-end; padding: 2px 0; }
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) .top-menu { flex: 0 0 auto; margin-left: auto; }
+  .shell-bar:has(+ .ca-view[data-ca-view="console"]) .top-menu__row { justify-content: flex-end; }
+  .console-view { padding: 6px 10px; }
+  .console-intro { margin-bottom: 4px; }
+  .console-title { font-size: 19px; }
+  .console-summary { margin: 3px 0 5px; font-size: 12px; line-height: 1.3; }
+  .console-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .console-journey li { padding: 3px 4px 3px 20px; }
+  .console-journey li::before { left: 5px; top: 3px; }
+  .console-journey strong, .console-journey span { font-size: 10px; line-height: 1.2; }
+  .console-journey span { margin-top: 1px; }
+  .console-api-guide { margin-top: 4px; padding-top: 2px; }
+  .console-diagram { padding: 4px 8px; margin-bottom: 6px; }
+  .console-diagram__resize { min-height: 16px; }
+  .console-diagram .tp-reset { min-height: 24px; padding: 2px 6px; font-size: 10px; }
+  .console-diagram > .console-empty { padding: 2px 5px; font-size: 9px; line-height: 1.3; }
+}
