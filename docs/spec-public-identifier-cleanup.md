@@ -13,7 +13,7 @@ Make `docs/measured-2026-12-09.md` safe for the public GraphQL field access lab 
 ## Unhappy paths
 - If any private identifier remains, do not publish: remove it and rerun both current-tree and history scans.
 - The CI `forbidden-strings` job cannot pass until the owner configures the repository secret; record `BLOCKED: owner` rather than weakening or bypassing the job.
-- No live tenant or live Real request is needed or permitted for this documentation-only change.
+- No live tenant or live Real request is needed or permitted for this redaction and proxy-header change.
 
 ## Out of scope
-No behavior, UI, policy, dependency, credential, submodule, merge, deployment or secret change. The shelf and meta integration live in their own PRs.
+No unrelated behavior, UI, policy, dependency, credential, submodule, merge, deployment or secret change. The only behavior change is the specified Host/Origin handling and its regression tests. The shelf and meta integration live in their own PRs.
